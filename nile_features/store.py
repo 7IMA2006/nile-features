@@ -17,7 +17,8 @@ def timestamp(value):
     try:dt=datetime.fromisoformat(value.replace('Z','+00:00'))
     except ValueError as exc:raise ContractError('invalid timestamp') from exc
     if dt.tzinfo is None or dt.utcoffset() is None:raise ContractError('timezone required')
-    delta=dt.astimezone(timezone.utc)-EPOCH
+    try:delta=dt.astimezone(timezone.utc)-EPOCH
+    except (OverflowError,ValueError) as exc:raise ContractError('timestamp outside supported UTC range') from exc
     return delta.days*86400000000+delta.seconds*1000000+delta.microseconds
 
 

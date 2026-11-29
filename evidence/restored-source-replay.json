@@ -1,0 +1,17 @@
+{
+  "snapshot": 38588,
+  "rows": 2000,
+  "input_sha256": "176283dafcc3b3cb20021fd424eaa9991e2b353e1f14e28b89c32bbfc5c15fcf",
+  "output_sha256": "016c43c7b7103e93bebff293582a71bd7b400f5917664bf792368604fdcb9a08",
+  "replay_equal": true,
+  "scope": "same-resolver replay, not authenticated historical truth",
+  "structural_check": {
+    "rows": 2000,
+    "snapshot": 38588,
+    "output_sha256": "016c43c7b7103e93bebff293582a71bd7b400f5917664bf792368604fdcb9a08",
+    "scope": "structure and internal checksum only, not authenticated provenance or source replay"
+  },
+  "recovery": "SQLite online backup to fresh local DB, then pinned replay from original source-derived labels",
+  "elapsed_seconds": 3.372,
+  "source": "UCI Online Retail, CC BY 4.0, DOI10.24432/C5BW33; availability remains explicitly modeled"
+}

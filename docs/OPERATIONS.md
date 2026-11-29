@@ -21,3 +21,17 @@ CLI `build` now validates output count/hash and writes a complete temporary file
 `evidence/uci-build-sizes.json` records one local observation each for 100/500/2,000 labels from the retained 38,588-observation store, including full input-manifest hashing cost. Cache/order were not controlled and runs were not repeated statistically. Do not infer QPS, p99 or capacity. Restart evidence separately records zero appended revisions and identical frozen output.
 
 CI builds the wheel, runs unit/fault-injection/CLI tests and the synthetic diagnostic on Python 3.10/3.12/3.13. Optional real-data pipeline has no extra runtime dependency. Original API and CLI still share the same resolver; this is not a deployed independent online/offline infrastructure pair.
+
+## Strict artifact contract and source replay (0.2)
+
+Standalone verification now checks full manifest/row/cell structure, finite values, causal provenance, pinned sequence bounds and TTL reasons even if a malformed row's hash is recomputed. Missing provenance, duplicate IDs, bool-as-integer and unexpected fields fail. This remains internal integrity, not a signature.
+
+For stronger local evidence, retain original labels and DB, then run:
+
+```bash
+python -m nile_features.artifact training.json --db features.db --labels labels.json
+```
+
+This compares the entire artifact against a build at the original snapshot, including input/label/output hashes. Later appends are allowed; historical value rewrites and changed labels fail. The CLI requires an existing DB, avoiding creation on a typo. Same-resolver replay is separate from independent-reference tests and cannot prove historical truth. `evidence/restored-source-replay.json` records a real 2,000-label artifact replay from a fresh SQLite backup copy of the retained 38,588-revision retail store, using original source-derived label selection. Only aggregate hashes/counts are committed.
+
+After installing test extras, `make check` runs tests and the diagnostic. Optional isolated demo: `docker build -t nile-features-local .` then `docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=128m nile-features-local`. CI verifies that path separately; Docker was not available in the local editing environment. This is not a hermetic build or production deployment. See SECURITY.md and docs/adr/0001-artifact-evidence.md.

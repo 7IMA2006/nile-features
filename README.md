@@ -118,3 +118,9 @@ This is an independent small implementation, not Feast, not an integration or en
 ## Real workload, reproducible artifacts and measured depth
 
 The [UCI retail feature pipeline](docs/RETAIL.md) processes all 541,909 licensed public lines into 38,588 observations and a 2,000-label training build, with 4,000 cells checked by an independent reference. Serving delays are **explicitly simulated**, not measured original availability. Negative returns and missing-customer selection are documented. Restart appends zero revisions; pinned output reproduces. Actual local build-size evidence and no-clobber artifact verification/publication are documented in [operations](docs/OPERATIONS.md). No raw customer IDs or pseudo-IDs are committed. These checks broaden realistic data/operations coverage, not predictive-quality or production-readiness claims.
+
+## Artifact/recovery release 0.2
+
+Strict artifact structure and temporal provenance checks now reject malformed manifests/rows even if the row checksum is recomputed. Source/label replay at a pinned snapshot verifies full input, label and output hashes, including after later backfills. An actual retained 2,000-label retail artifact reproduced from a fresh SQLite backup copy; only aggregate evidence is committed. Same-resolver replay is **not** independent semantic validation or authenticated historical truth. The independent Python-reference tests remain separate.
+
+See [operations](docs/OPERATIONS.md), [evidence decisions](docs/adr/0001-artifact-evidence.md) and [security scope](SECURITY.md). `make check` runs local tests/demo after installing test extras; a nonroot, network-disabled container demo is a separate CI job. No security certification, hermetic build, production-scale or actual serving-delay claim is made.
