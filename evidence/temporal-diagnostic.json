@@ -1,0 +1,23 @@
+{
+  "scope": "100 intentionally adversarial synthetic labels, not observed prevalence or predictive evaluation",
+  "labels": 100,
+  "point_in_time_expected_matches": 100,
+  "naive_event_only_leaks": 100,
+  "late_record_available_minute": 15,
+  "prediction_minute": 10,
+  "frozen_snapshot_reproduced": true,
+  "backfill_changes_live_result": true,
+  "online_offline_parity": true,
+  "initial_manifest": {
+    "schema": 1,
+    "snapshot": 200,
+    "ttl_seconds": 3600,
+    "features": [
+      "spend_cents"
+    ],
+    "input_sha256": "dda9402ce1516ae715e0c519f30c01af16112bfd2d40b71953deca25fd9b936e",
+    "labels_sha256": "1feea2b5d9584235d00fb0e8db4ed4685c41ea5877a6522520b66b616d3786f5",
+    "output_sha256": "57f1c7add64fb715fa56a9ef8b3468e5e66d73b797ff0e66a0bab4b8adf5c39c",
+    "rows": 100
+  }
+}
