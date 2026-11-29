@@ -1,0 +1,49 @@
+{
+  "scope": "real public retail events with explicitly simulated serving delays; no observed online availability or predictive accuracy",
+  "dataset": {
+    "source_sha256": "a2f79bbdd4463df6db8a3f5a50b9c980ae8f645a370bf5e2c0d6097f9e817b05",
+    "raw_lines": 541909,
+    "accepted_lines": 406789,
+    "quarantined_lines": 135120,
+    "quarantine_reasons": {
+      "missing_customer": 135080,
+      "invalid_price": 40
+    },
+    "customers": 4371,
+    "customer_days": 19294,
+    "modeled_72h_delay_days": 1973,
+    "observations": 38588
+  },
+  "label_selection": "lowest SHA256(label ID), then canonical ID order",
+  "labels": 2000,
+  "feature_cells": 4000,
+  "independent_reference_matches": 4000,
+  "naive_event_only_differences": 430,
+  "parity_requests": 20,
+  "frozen_build_equal": true,
+  "new_revisions": 38588,
+  "manifest": {
+    "schema": 1,
+    "snapshot": 38588,
+    "ttl_seconds": 604800,
+    "features": [
+      "cumulative_net_pence",
+      "cumulative_lines"
+    ],
+    "input_sha256": "176283dafcc3b3cb20021fd424eaa9991e2b353e1f14e28b89c32bbfc5c15fcf",
+    "labels_sha256": "4013b10c03e540b19caad4468c302cee487b65ba275882158ea275ca541a592f",
+    "output_sha256": "016c43c7b7103e93bebff293582a71bd7b400f5917664bf792368604fdcb9a08",
+    "rows": 2000
+  },
+  "timing_seconds": {
+    "prepare": 3.198,
+    "ingest": 15.404,
+    "materialize": 0.262,
+    "total": 21.847
+  },
+  "environment": {
+    "python": "3.10.12",
+    "sqlite": "3.37.2"
+  },
+  "attribution": "Chen, D. (2015). Online Retail. UCI. DOI10.24432/C5BW33. CC BY4.0; customer-day cumulative features and modeled delays adapted here."
+}

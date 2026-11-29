@@ -1,0 +1,30 @@
+{
+  "scope": "single local observations, warm-cache/order uncontrolled, not scalability/SLO evidence",
+  "snapshot": 38588,
+  "measurements": [
+    {
+      "labels": 100,
+      "feature_cells": 200,
+      "seconds": 0.1406,
+      "output_sha256": "403bf1d76f39809cee4442c373005b240bba1d9a51db327fa6c8fcc388bf2ece"
+    },
+    {
+      "labels": 500,
+      "feature_cells": 1000,
+      "seconds": 0.1476,
+      "output_sha256": "b0d2f8f3ddc05a4643e69f36b7c060a1b43e6c30b377f37d0bc26672c2b56039"
+    },
+    {
+      "labels": 2000,
+      "feature_cells": 4000,
+      "seconds": 0.256,
+      "output_sha256": "016c43c7b7103e93bebff293582a71bd7b400f5917664bf792368604fdcb9a08"
+    }
+  ],
+  "artifact_verification": {
+    "rows": 2000,
+    "snapshot": 38588,
+    "output_sha256": "016c43c7b7103e93bebff293582a71bd7b400f5917664bf792368604fdcb9a08",
+    "scope": "internal checksum only, not authenticated provenance or source replay"
+  }
+}

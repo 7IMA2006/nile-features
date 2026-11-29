@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from .artifact import publish
 from .store import Store
 
 
@@ -19,9 +20,7 @@ def main():
     else:
         result=s.materialize(json.loads(Path(args.labels).read_text()),args.features,ttl_seconds=args.ttl_seconds,snapshot=args.snapshot)
         path=Path(args.output)
-        # Refuse overwrite of a prior training artifact. A complete output is
-        # only valid after successful exit and JSON/hash verification.
-        with path.open('x') as f:json.dump(result,f,indent=2,allow_nan=False)
+        publish(result,path)
         print(json.dumps(result['manifest'],sort_keys=True))
 
 if __name__=='__main__':main()

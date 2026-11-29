@@ -1,6 +1,6 @@
 # Nile Features
 
-A local ML data-engineering laboratory for **point-in-time feature retrieval**: event time, historical availability time, late corrections, deletion revisions, TTL and reproducible training snapshots. Python + SQLite only at runtime. No model, cloud service, paid API or real personal dataset.
+A local ML data-engineering laboratory for **point-in-time feature retrieval**: event time, historical availability time, late corrections, deletion revisions, TTL and reproducible training snapshots. Python + SQLite only at runtime. No model, cloud service or paid API; real public retail data is opt-in with privacy/rights limits.
 
 The problem is different from change replication: a perfectly replicated value can still leak the future into a training row. Joining only `feature.event_time <= prediction_time` is insufficient when that feature arrived or was corrected later.
 
@@ -76,7 +76,7 @@ python -m nile_features --db /tmp/features.db build labels.json \
 # Optional: --snapshot INTEGER_FROM_ORIGINAL_MANIFEST
 ```
 
-`revisions.json` is an array of the keyword fields accepted by `append`; `labels.json` contains only `id`, `entity`, `as_of` and optional `known_at`. Outcomes/targets stay outside feature input. Input arrays have a 10,000-row limit; CLI imports commit per row, so an error can leave a valid prefix. Rerun with the same keys to continue safely. Output creation refuses overwriting an existing artifact; use successful exit plus valid JSON/hash checks as completion, not existence alone. Partial output after process/disk failure needs inspection and explicit removal. No file-upload service or automatic scheduling exists.
+`revisions.json` is an array of the keyword fields accepted by `append`; `labels.json` contains only `id`, `entity`, `as_of` and optional `known_at`. Outcomes/targets stay outside feature input. Input arrays have a 10,000-row limit; CLI imports commit per row, so an error can leave a valid prefix. Rerun with the same keys to continue safely. Output publication writes/flushed temporary bytes then links a complete final file without overwriting; use successful exit plus JSON/hash checks as completion. Inspect an ambiguous publication before retrying. No file-upload service or automatic scheduling exists.
 
 ## Reproducibility and leakage diagnostic
 
@@ -113,3 +113,8 @@ GitHub Actions runs tests and the synthetic demo on Python 3.10, 3.12 and 3.13. 
 - SQLite snapshot/transaction semantics: https://www.sqlite.org/isolation.html
 
 This is an independent small implementation, not Feast, not an integration or endorsement. Its two-clock policy is explicit rather than relying on a product default.
+
+
+## Real workload, reproducible artifacts and measured depth
+
+The [UCI retail feature pipeline](docs/RETAIL.md) processes all 541,909 licensed public lines into 38,588 observations and a 2,000-label training build, with 4,000 cells checked by an independent reference. Serving delays are **explicitly simulated**, not measured original availability. Negative returns and missing-customer selection are documented. Restart appends zero revisions; pinned output reproduces. Actual local build-size evidence and no-clobber artifact verification/publication are documented in [operations](docs/OPERATIONS.md). No raw customer IDs or pseudo-IDs are committed. These checks broaden realistic data/operations coverage, not predictive-quality or production-readiness claims.
